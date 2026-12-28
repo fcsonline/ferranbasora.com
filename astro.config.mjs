@@ -16,6 +16,11 @@ export default defineConfig({
   site: 'https://ferranbasora.com',
   integrations: [mdx(), sitemap(), tailwind(), react(), wasm()],
   output: 'server',
+  security: {
+    // Astro only trusts the request host for these domains; otherwise
+    // `Astro.url` (used for the og:/twitter: metadata) becomes "localhost".
+    allowedDomains: [{ protocol: 'https', hostname: 'ferranbasora.com' }],
+  },
   adapter: vercel({
     webAnalytics: {
       enabled: false,
