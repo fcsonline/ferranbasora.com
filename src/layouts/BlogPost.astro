@@ -18,7 +18,7 @@ const { title, pubDate, description, canonical, thumbnail } = data;
       >
         {title}
       </h1>
-      <PostInfo pubDate={pubDate} minutes={minuteRead(body)} canonical={canonical} />
+      <PostInfo pubDate={pubDate} minutes={minuteRead(body ?? "")} canonical={canonical} />
     </header>
     <div class="mb-4 prose-sm prose sm:prose lg:prose-lg">
       <slot />
