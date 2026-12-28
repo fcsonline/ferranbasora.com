@@ -7,7 +7,7 @@ import Bio from "../components/Bio.astro";
 
 type Props = CollectionEntry<"projects">;
 
-const { data, slug } = Astro.props;
+const { data, id } = Astro.props;
 const { title, description, pubDate, repository, vibeCoded } = data;
 
 const projects = (await getCollection("projects")).sort(
@@ -15,11 +15,11 @@ const projects = (await getCollection("projects")).sort(
 );
 
 const projectIndex = projects.findIndex(
-  ({ slug: projectSlug }) => projectSlug === slug
+  (project) => project.id === id
 );
 const previousProject = projects[projectIndex + 1];
 const nextProject = projects[projectIndex - 1];
-const thumbnail = `/img/projects/${slug}/thumbnail.png`;
+const thumbnail = `/img/projects/${id}/thumbnail.png`;
 ---
 
 <Layout thumbnail={thumbnail} title={title} description={description}>
@@ -106,7 +106,7 @@ const thumbnail = `/img/projects/${slug}/thumbnail.png`;
   <nav class="flex justify-between mb-10 mt-10">
     {
       previousProject ? (
-        <a class="text-lg font-bold" href={`/projects/${previousProject.slug}`}>
+        <a class="text-lg font-bold" href={`/projects/${previousProject.id}`}>
           <svg
             class="w-6 inline mr-1 mb-1"
             xmlns="http://www.w3.org/2000/svg"
@@ -130,7 +130,7 @@ const thumbnail = `/img/projects/${slug}/thumbnail.png`;
     }
     {
       nextProject ? (
-        <a class="text-lg font-bold" href={`/projects/${nextProject.slug}`}>
+        <a class="text-lg font-bold" href={`/projects/${nextProject.id}`}>
           {nextProject.data.title}
 
           <svg

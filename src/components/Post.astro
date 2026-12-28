@@ -5,7 +5,7 @@ import PostInfo from "./PostInfo.astro";
 
 type Props = CollectionEntry<"posts">;
 
-const { data, body, slug } = Astro.props;
+const { data, body, id } = Astro.props;
 
 const { title, description, pubDate, canonical } = data;
 ---
@@ -15,12 +15,12 @@ const { title, description, pubDate, canonical } = data;
     <h3 class="mb-2">
       <a
         class="text-2xl font-bold text-gray-900 font-display"
-        href={`/posts/${slug}`}
+        href={`/posts/${id}`}
       >
         {title}
       </a>
     </h3>
-    <PostInfo pubDate={pubDate} minutes={minuteRead(body)} canonical={canonical} />
+    <PostInfo pubDate={pubDate} minutes={minuteRead(body ?? "")} canonical={canonical} />
   </header>
   <section>
     <p class="mb-12 text-lg text-gray-800">{description}</p>
